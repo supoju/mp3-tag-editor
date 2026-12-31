@@ -1,0 +1,767 @@
+{
+  "title": "MP3 Tag Editor – Edit ID3 Tags and Check Your Copy",
+  "description": "Fix song titles, artists and album art locally for free. Compare the saved tags with your edits and check that audio frames match before downloading your MP3.",
+  "brandName": "MP3 Tag Editor",
+  "domain": "mp3-tag-editor.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "MP3 Tag Editor – Edit ID3 Tags and Check Your Copy",
+    "description": "Fix song titles, artists and album art locally for free. Compare the saved tags with your edits and check that audio frames match before downloading your MP3.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Editor",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:75dcb56584105ce0e91eadba8af4ebd4bd9c0be8cf8ec8b75396fa0ac0e02a0c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "MP3 Tag Editor Pricing – Free Editing and Pro Batch Rules",
+    "description": "Compare MP3 Tag Editor pricing for occasional fixes and recurring batches. Check Pro allowances, trial eligibility and renewal terms.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b83045a30a8aa956953b152f88bf34806743552ebb7ebd33a54632abee611394",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:31a581c5d195cef9dcaf5441bb5fcbf3fd81e423188c18014f550289b196b7f2",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About MP3 Tag Editor – How We Check Saved Files",
+    "description": "See what the editor checks before a download and why you still need to review the artist and track details yourself.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5fe7f9eb3bb18e450f7af23a25ed0b003f55026ca87624a76d460b3886d395be",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:57dc049da6f3ad40ed76c58fe44e47513f26ac1e1523662bb87e297f4bd925ca",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact MP3 Tag Editor Support",
+    "description": "Report an unexpected tag, suggest an editing feature or ask about a charge or deletion. Find out what to send without sharing your recording.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ff331f7202765d5c89799e444780a80f77f49064a9a6b41caa5188350e50666d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:69ed3f503873dc758fbab72fef8a5fb271c3d3c660a40973ff728220e1fe4138",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "MP3 Tag Editor Privacy – Files, Rules and Analytics",
+    "description": "Understand what stays in your browser, what you share through support and how to request access to your account information.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b745295e7e8dd0db2f96ae98f23ac3f6294a5f0fb734d887c29b1baa210907de",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2913f242525c1d7d4c93303e35b2beb4094d4737f064712e0cca2008da284f12",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "MP3 Tag Editor Terms – Use, Cancellation and Refunds",
+    "description": "Read the conditions for editing recordings, using artwork and managing a recurring Pro subscription.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8d34c03eabc43649022f425581d76e6597763ad602526194dedf10eed6386848",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e2cde4b9add092e993b02370851f2db21cd7e978401250c10f7a267c29aca5eb",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "MP3 Tag Editor Cookies and Browser Storage",
+    "description": "Find site data in your browser and understand what clearing it changes for sign-in, downloads and subscriptions.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "MP3 Tag Editor Cookies and Browser Storage",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e357a53f5927353ee7e9ffe9292f239df14f80e673422dac40205b3f62271107",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:09798adc6ef749f20787ffe9d1f0d703335b8146bea7d43c6ac9e82fafdea1e3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "MP3 Tag Editor Refund Policy – Request a Payment Review",
+    "description": "Request a review of a duplicate charge or missing Pro access. Find the receipt details to include and how to stop renewal separately.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "MP3 Tag Editor Refund Policy – Request a Payment Review",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "830910f292f6b491e0198820b26721d36131c3dc31126acae3575ccb47119437",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f87d079e78e86985ff6c0efc05637522209469c9f3d5d64f5f1ec6b1a6539faf",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  }
+],
+  "nav": [
+  {
+    "label": "Editor",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#ffea55",
+  "surface": "#ffffff",
+  "text": "#142825",
+  "accent": "#103c36",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "navigationModel": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [],
+  "typeScale": 1.26,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#ffea55",
+    "surface": "#ffffff",
+    "text": "#142825",
+    "accent": "#103c36",
+    "secondary": "#52645b",
+    "gradient": {
+      "angle": 150,
+      "from": "#e2d551",
+      "to": "#b7b64c"
+    },
+    "font": "'DM Sans', sans-serif",
+    "headingFont": "'Albert Sans', sans-serif"
+  },
+  "variantDefaults": {},
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Did the whole title survive?",
+    "lede": "Compare your edits with the tags read back from your MP3 copy."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "双轨标签就地读回",
+            "capability": "tags"
+          },
+          {
+            "type": "prose",
+            "source": "editor"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "source": "examples"
+      },
+      {
+        "type": "prose",
+        "source": "fields"
+      },
+      {
+        "type": "prose",
+        "source": "spoken"
+      },
+      {
+        "type": "media",
+        "source": "artwork"
+      },
+      {
+        "type": "prose",
+        "source": "verification"
+      },
+      {
+        "type": "prose",
+        "source": "troubleshooting"
+      },
+      {
+        "type": "faq",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "source": "return"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "steps",
+          "source": "checks"
+        },
+        {
+          "type": "prose",
+          "source": "limits"
+        },
+        {
+          "type": "prose",
+          "source": "owner"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "真实联系表单"
+        },
+        {
+          "type": "prose",
+          "source": "editing"
+        },
+        {
+          "type": "prose",
+          "source": "account"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "records"
+        },
+        {
+          "type": "prose",
+          "source": "requests"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "copies"
+        },
+        {
+          "type": "prose",
+          "source": "subscription"
+        },
+        {
+          "type": "prose",
+          "source": "charges"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "settings"
+        },
+        {
+          "type": "prose",
+          "source": "clear"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "request"
+        },
+        {
+          "type": "prose",
+          "source": "renewal"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "tags",
+    "title": "MP3 Tag Editor",
+    "jtbd": "Edit ID3 fields and add, replace or remove JPEG or PNG cover art on selected local MP3s, then download copies after re-reading tags and checking audio frames byte for byte.",
+    "inputs": [
+      {
+        "id": "songs",
+        "kind": "file",
+        "label": "Choose MP3 files",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "song",
+          "profile": "3-5 min MP3 with vocals, 4-10 MB"
+        }
+      },
+      {
+        "id": "artist",
+        "kind": "text",
+        "label": "Artist"
+      },
+      {
+        "id": "title",
+        "kind": "text",
+        "label": "Title"
+      },
+      {
+        "id": "album",
+        "kind": "text",
+        "label": "Album"
+      },
+      {
+        "id": "year",
+        "kind": "text",
+        "label": "Year"
+      },
+      {
+        "id": "genre",
+        "kind": "text",
+        "label": "Genre"
+      },
+      {
+        "id": "track",
+        "kind": "text",
+        "label": "Track"
+      },
+      {
+        "id": "comment",
+        "kind": "text",
+        "label": "Comment"
+      },
+      {
+        "id": "cover",
+        "kind": "file",
+        "label": "Choose cover",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "1000px JPEG or PNG, 1 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Checked copies",
+      "description": "Per file: original, target and saved tags, cover check, byte comparison of audio frames and complete MP3 download."
+    },
+    "acceptance": [
+      {
+        "id": "credit",
+        "given": {
+          "artist": "Station Voice"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Station Voice"
+          },
+          {
+            "kind": "contains",
+            "value": "Audio frames match"
+          },
+          {
+            "kind": "contains",
+            "value": "Cover matches"
+          }
+        ],
+        "files": {
+          "songs": {
+            "name": "take.mp3",
+            "mimeType": "audio/mpeg",
+            "base64": "//MUwAAAAAAAAAAAAAAAAAAAAAAAAAAA//MUwAAAAAAAAAAAAAAAAAAAAAAAAAAA//MUwAAAAAAAAAAAAAAAAAAAAAAAAAAA//MUwAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "cover": {
+            "name": "art.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Local browser code only; files never leave this device."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Edit ID3 fields and add, replace or remove JPEG or PNG cover art on selected local MP3s, then download copies after re-reading tags and checking audio frames byte for byte."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"session","requiresConsent":true},
+  "demandSelectionHash": "35423caa63cd854e5b4cc4194f89b01d9484902ab70bc878896eb1f4a5acf801",
+  "assetPlan": [
+  {
+    "path": "/images/entities/rules.svg",
+    "subject": "Repeat a correction",
+    "purpose": "",
+    "alt": "Repeat a correction",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rules",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/reports.svg",
+    "subject": "Review results",
+    "purpose": "",
+    "alt": "Review results",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "reports",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#ffea55;--text:#142825;--accent:#103c36;--on-accent:#fff;--surface:#fff;--surface-alt:#ffea55;--line:#52645b;--radius:8px}body,.ss-header{background:var(--background);color:var(--text);font-family:'DM Sans',sans-serif}h1,h2,h3{font-family:'Albert Sans',sans-serif;letter-spacing:-.035em}.ss-tool{background:white;border-radius:16px}.ss-drop{border:2px dashed #52645b;background:white;border-radius:8px}.ss-drop.drag-over,.ss-drop:hover{background:#fff9cb}.ss-drop.drag-over{border-style:solid}.ss-primary{background:#103c36;color:white;border:none;border-radius:8px;font-weight:bold}.ss-secondary,input,select,textarea{background:white;color:#142825;border:2px solid #52645b;border-radius:8px;font:inherit}.ss-secondary[aria-pressed=true]{background:#ffea55;color:#142825}.ss-tool button:hover,.ss-primary:hover,.ss-secondary:hover{background:#082a25;color:white}.ss-tool button:active,.ss-secondary:active,.ss-primary:active,.ss-tool .ss-secondary[aria-pressed=true]:active{background:#031713;color:#fff;transform:translateY(2px)}input:hover,select:hover,textarea:hover{outline:2px solid #103c36}:focus-visible{outline:3px solid #142825;outline-offset:4px}footer a:focus-visible{outline-color:currentColor}:disabled,[aria-disabled=true]{opacity:.6}progress{appearance:none;border:2px solid #52645b;background:#fff;color:#103c36;border-radius:8px}progress::-webkit-progress-bar{background:#fff}progress::-webkit-progress-value{background:#103c36}progress::-moz-progress-bar{background:#103c36}mark{background:#ffea55;color:#142825}[data-state=result-playing] .done mark,[data-state=result-paused] .done mark,[data-state=success] .done mark{display:inline-block;animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){[data-state] .done mark{animation:none}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "tags"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Editing",
+    "links": [
+      {
+        "label": "Editor",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "MP3 Tag Editor is independently operated."
+}

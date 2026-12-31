@@ -1,0 +1,263 @@
+{
+  "title": "MP3 Tag Editor – Edit ID3 Tags and Check Your Copy",
+  "description": "Fix song titles, artists and album art locally for free. Compare the saved tags with your edits and check that audio frames match before downloading your MP3.",
+  "h1": "MP3 Tag Editor",
+  "heroText": "MP3 Tag Editor lets listeners fix ID3 tags and download a checked copy for free in their browser. Your music stays on your device. Reusable rules for batch editing belong to [Pro](/pricing/).",
+  "ctas": [
+    {
+      "label": "Edit an MP3",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "Keep your original",
+      "body": "Choose a local MP3. When you save the edited copy, give it a distinct name or put it in a separate folder so you can go back to the original file."
+    },
+    {
+      "id": "examples",
+      "title": "Try a title correction",
+      "body": "Try the editable sample first. Change Test to Northbound (Take 2) and compare the saved title with your request, or use your own recording to repeat the exercise from scratch.",
+      "steps": [
+        {
+          "title": "Prepare the sample",
+          "body": "Record yourself saying “Northbound train, second take” and save the recording as an MP3 using your recording app. For a starting point you can reproduce, use MP3 Tag Editor to give it the song title Test and the album Station Calls. Leave the artist blank. Download that first copy and use it as the input for the exercise."
+        },
+        {
+          "title": "Read the starting values",
+          "body": "Open the first copy. Look for Test in the title and Station Calls in the album. If your recording app put a device name in the artist field, note it before you change anything. On a real recording, that detail might be your only clue to which microphone or phone you used."
+        },
+        {
+          "title": "Give the take a name",
+          "body": "Change Test to Northbound (Take 2). For the artist, enter the sample credit Station Voice. Keep Station Calls as it is. You now have three useful cases in the same file: a replacement, a new credit and an album name that should survive both changes. Leave the picture alone for this pass."
+        },
+        {
+          "title": "Look for the missing word",
+          "body": "Read the title in the resulting copy all the way to the closing parenthesis. Northbound on its own would be a failed result here, even though it looks like a reasonable name. If the saved title reads Northbound (Take 2), check the space before the opening parenthesis as well. A search for the complete phrase can expose a missing space."
+        },
+        {
+          "title": "Test a second edit",
+          "body": "Use the result as a new input and replace Station Voice with your own credit. This time the title is the field to watch. If it goes back to Test, check which of the two files you opened. If it stays as you wrote it, you can distinguish this take from the rehearsal without listening to either one."
+        },
+        {
+          "title": "Try your everyday player",
+          "body": "Copy just the final version to the device where you normally listen. Find it by your credit, then open the album and play the announcement. Hearing the second take while looking at its full name connects the label you edited to the recording you meant to keep."
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "title": "Choose the right field",
+      "body": "ID3 tags are labels inside a recording. A file called 04 Orchard Road.mp3 can still show up as Untitled in a music library because the player reads the title inside it.",
+      "steps": [
+        {
+          "title": "Start with the track listing",
+          "body": "Find the listing for the edition you own. If it says “04. Orchard Road (Live)” and the next column gives the running time, use Orchard Road (Live) for the title. Keep Live when it distinguishes this recording from a studio release. Leave out the length and the number that marks its place on the record."
+        },
+        {
+          "title": "Credit the performance",
+          "body": "Put the name you expect to find under Artists in the artist field. For a collection of performances by different singers, work from the credit beside each song rather than the name on the box. If you want to preserve a guest credit, check the wording against the sleeve before shortening a long name for a small screen."
+        },
+        {
+          "title": "Match the album spelling",
+          "body": "Open a track that already appears in the right album and use its spelling as your reference in MP3 Tag Editor. Compare punctuation around subtitles. For instance, Room Sessions: Winter and Room Sessions – Winter may look close enough on paper but describe different strings of text. Keep edition names when you want separate entries for different releases."
+        },
+        {
+          "title": "Restore the running order",
+          "body": "Use the track number for the position on the release. On a continuous concert recording split into songs, start with the spoken introduction if it has its own entry on the sleeve. Count forward to the first song you recognize. This helps catch an offset that would otherwise put every remaining track one place too early."
+        }
+      ]
+    },
+    {
+      "id": "spoken",
+      "title": "Label spoken recordings",
+      "body": "For recordings without a printed track list, choose titles that make sense outside their folder. Try these naming patterns on a few files before working through a whole collection.",
+      "steps": [
+        {
+          "title": "Order audiobook chapters",
+          "body": "Put the book name in Album. Start each title with a chapter number followed by its name so that a search for a particular chapter brings up a meaningful result. Try 01 through 09 before 10 in chapter titles. With the same number of digits in each prefix, an alphabetical list keeps Chapter 10 from appearing directly after Chapter 1."
+        },
+        {
+          "title": "Group a workshop series",
+          "body": "For a course with a rotating instructor, use the course name as the album and credit the speaker for each lesson. Give each exercise a title you can recognize on its own, such as Mixing paint for shadows. A series of entries called Practice is hard to navigate when a player combines exercises from different weeks."
+        },
+        {
+          "title": "Organize interview sessions",
+          "body": "For interviews with one person over several visits, start each title with the date in year, month, day order. Follow it with a short description of what came up in conversation. If a session runs across midnight, use the starting date on both halves and add Part 1 and Part 2 so they stay together when sorted by name."
+        }
+      ]
+    },
+    {
+      "id": "artwork",
+      "title": "Choose the right cover",
+      "body": "MP3 Tag Editor can add, replace or remove embedded album art. Use a JPEG or PNG that you have permission to include in the recording.",
+      "steps": [
+        {
+          "title": "Check which release you have",
+          "body": "Look at the picture already attached to the track before choosing a replacement. A single and the full album may share the same title but use different sleeves. Compare the printed track list with your recording, especially if one release includes a radio edit and the other has an extended version."
+        },
+        {
+          "title": "Prepare the picture",
+          "body": "Open the image on its own and shrink the window until the picture is about the size of a thumbnail in your library. Can you still recognize the subject? If the scan includes a border, a price sticker or part of the back cover, crop a separate image in a photo editor first. Keep the full scan for reference."
+        },
+        {
+          "title": "Decide what belongs inside",
+          "body": "Add a picture if the track has none. Replace the current picture when it belongs to another record. For a private voice memo that picked up a personal photo, remove the image instead. If you plan to share the memo, inspect the text for names or addresses too. Removing a cover does not make a recording anonymous."
+        },
+        {
+          "title": "Test the picture away from the folder",
+          "body": "Move a copy into an empty folder without the original image and reopen it in MP3 Tag Editor. Look for a detail unique to the new artwork, such as the color of the lettering. This separates a picture carried inside the track from a loose cover file that was sitting beside it on your computer."
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "Read the result",
+      "body": "MP3 Tag Editor reads the tags back from the copy prepared for download and compares its audio frames, the blocks that carry the recorded sound, with the original byte for byte.",
+      "steps": [
+        {
+          "title": "Separate the request from the result",
+          "body": "Read each change in order: what the track contained when you opened it, what you asked to save and what the copy now contains. The last value comes from reading the new file. That distinction matters because a completed form can still show the text you typed even when a write has missed a field."
+        },
+        {
+          "title": "Check what a match means",
+          "body": "Suppose you meant to enter André but typed Andre. A saved value of Andre agrees with your request. The check can pass while the credit is wrong. Compare unfamiliar names with the printed credits, particularly if you pasted text from a scan that may have dropped accents or confused a capital I with a lowercase l."
+        },
+        {
+          "title": "Read the sound check separately",
+          "body": "A matching audio result means the compared blocks contain the same bytes in the same order. An equal playing time alone would be weaker evidence: two different performances can last exactly as long as each other. A successful comparison also leaves any noise, silence or clipping in the source recording intact. You would need an audio editor to repair those problems."
+        },
+        {
+          "title": "Account for file size",
+          "body": "Compare the size of the entire file only after accounting for the tags. A large photograph can add more bytes than all the text combined. Conversely, removing artwork can make a copy much smaller without shortening the song. Comparing the two complete files as if they should be identical would flag the very edits you wanted to make."
+        },
+        {
+          "title": "Know the scope",
+          "body": "ID3v2.3 is a version of the tag format. Its text and picture entries are also called frames. The [ID3 writing guide](https://github.com/egoroof/browser-id3-writer) lists TIT2 for a title and APIC for an attached picture (read December 31, 2026). These are distinct from sound data. If you rely on a specialized entry such as a catalog identifier, inspect it separately before retiring your source. See [how saved files are checked](/about/) for the scope of the comparison."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Find the first mismatch",
+      "body": "Start at the point where the file stopped looking right. An unreadable source calls for a different fix from a player that still shows yesterday’s cover.",
+      "steps": [
+        {
+          "title": "The source will not open",
+          "body": "Check that the file is fully available on your device. On a phone, a name in the file picker may refer to a remote item that still needs to download. Save a local copy and play it near the end. If playback cuts off early, get a fresh copy from your original recording or backup before trying another edit."
+        },
+        {
+          "title": "The tab closes during editing",
+          "body": "Try a single short track with no new picture. If that works, repeat the edit with the intended song, then add the artwork in a separate pass. This narrows the problem to the recording or the image. If the image is a full resolution scan, try a smaller export to reduce the memory your browser needs."
+        },
+        {
+          "title": "A check fails",
+          "body": "Keep the source and set the suspect result aside. For a text mismatch, try changing only the affected field on a fresh copy. If the audio comparison fails, do not replace your library file. Send the [contact form](/contact/) the browser name, device, step that failed and exact message. Use a made-up example for private text and describe the expected result."
+        },
+        {
+          "title": "The download is missing",
+          "body": "Look in the browser’s downloads list for the most recent entry and check whether the transfer finished. Open its containing folder rather than relying on the music app’s recent tracks. If several names differ only by a number in parentheses, use the download time to identify the latest attempt."
+        },
+        {
+          "title": "The old cover still appears",
+          "body": "When MP3 Tag Editor shows the right picture in the downloaded file but your player displays the previous one, check the location of the track the player opened. If it points to the new copy, refresh the library or rescan that folder. Some players keep a cached picture for an entire album. Compare another track on the same release before editing the image again."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Before replacing library files",
+      "body": "If you share a music library with other people, agree on which copy to keep before anyone starts importing the edited tracks."
+    },
+    {
+      "id": "return",
+      "title": "Fix your next track",
+      "body": "[Edit an MP3](/)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can MP3 Tag Editor identify an unknown song?",
+      "answer": "No. You supply the song details. If you have a folder of unnamed recordings, look for a dated set list, a purchase receipt or a booklet that came with the files. For a track you still cannot place, use a descriptive working title and leave the credit blank rather than guessing at a performer."
+    },
+    {
+      "question": "Can I rename an M4A file to use it here?",
+      "answer": "No. Changing the extension leaves the underlying audio format alone. Look for an MP3 export from the original recording project. If you only have the M4A and want to keep that format, use an editor that accepts it directly. Making a new compressed recording just to fix a label can cost you sound quality."
+    },
+    {
+      "question": "Can I come back to a draft tomorrow?",
+      "answer": "Treat the open tab as your working session. Closing it or clearing the session releases the files from memory. Finish your current track before leaving and keep a note of any changes you still want to make. The [privacy policy](/privacy/) explains which information about an account or purchase is handled separately from your recordings."
+    },
+    {
+      "question": "Can I distribute a track after correcting its credits?",
+      "answer": "An edit gives you no new rights to distribute the recording. Check the permission you received from the rights holder for the audience and purpose you have in mind. Permission to use a song in a private class, for example, may not cover posting it on a public website. Read the [terms of use](/terms/) before sharing."
+    },
+    {
+      "question": "Will my playlists follow the edited song?",
+      "answer": "MP3 Tag Editor does not update playlists in your music app. Try adding the edited song to a temporary playlist first. If an existing list points to the old file location, replace that entry in the app and test it from the beginning of the list before removing the old track from your library."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MP3 Tag Editor",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can MP3 Tag Editor identify an unknown song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You supply the song details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I rename an M4A file to use it here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Changing the extension leaves the underlying audio format alone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I come back to a draft tomorrow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Treat the open tab as your working session. Closing it or clearing the session releases the files from memory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I distribute a track after correcting its credits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An edit gives you no new rights to distribute the recording."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my playlists follow the edited song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MP3 Tag Editor does not update playlists in your music app."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Contact MP3 Tag Editor Support",
+  "description": "Report an unexpected tag, suggest an editing feature or ask about a charge or deletion. Find out what to send without sharing your recording.",
+  "h1": "Contact MP3 Tag Editor Support",
+  "heroText": "Use this form to write to the site owner. Include a reply address and leave out recordings, passwords and card details. There’s no fixed response time.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "editing",
+      "title": "Editing and feature requests",
+      "body": "For an [editing issue](/), give your browser, the old value, your expected change and what appeared instead. For example, “I changed the track number from 4 to 5, but the copy still shows 4.”",
+      "items": [
+        {
+          "title": "Missing a feature?",
+          "body": "Describe the task you repeat and show a sample result with fictional names. Support can’t recover a lost local recording."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Billing and privacy",
+      "body": "For [plan questions](/pricing/), name the billing period and include the receipt reference if charged. For a [privacy or deletion request](/privacy/), identify the account or message and the action you want."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "MP3 Tag Editor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact"
+      }
+    ]
+  }
+}
