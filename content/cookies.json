@@ -1,36 +1,25 @@
 {
-  "title": "MP3 Tag Editor Cookies and Browser Storage",
-  "description": "Find site data in your browser and understand what clearing it changes for sign-in, downloads and subscriptions.",
-  "h1": "Cookies and Browser Storage",
-  "heroText": "Cookies are small records your browser keeps for a website. A session cookie can keep you signed in as you move between the [editor](/) and your account.",
+  "title": "Cookie Policy — MP3 Tag Editor",
+  "description": "Cookie Policy for MP3 Tag Editor: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for MP3 Tag Editor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "settings",
-      "title": "Manage site data",
-      "body": "Open your browser’s privacy settings and look for this site under cookies or site data. Blocking essential cookies may interrupt sign-in or checkout."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. Usage is measured only after you explicitly opt in through this site's consent control; until then no measurement data is sent, and you can withdraw consent at any time."
     },
     {
-      "id": "clear",
-      "title": "After clearing cookies",
-      "body": "Clearing browser data does not erase downloaded MP3s or cancel a subscription. See [subscription terms](/terms/) to stop renewal or [privacy requests](/privacy/) to remove account information."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "MP3 Tag Editor",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Cookies"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-31"
   }
 }

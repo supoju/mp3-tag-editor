@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-37d2b07f-c85-mp3-tag-editor.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_37d2b07f-c85"
 
 [env.preview]
 name = "mp3-tag-editor-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-37d2b07f-c85-mp3-tag-editor.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_37d2b07f-c85"
 
 [env.production]
 name = "mp3-tag-editor"
@@ -61,3 +63,14 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-37d2b07f-c85-mp3-tag-editor.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_37d2b07f-c85"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "mp3-tag-editor-preview"
+database_id = "352b44e0-7bba-44e1-9b1a-774b250a5b72"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "mp3-tag-editor-production"
+database_id = "35104ada-751c-47c8-807a-fcd0b5a96356"

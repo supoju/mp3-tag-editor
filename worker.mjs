@@ -1,3 +1,6 @@
+import {contact} from "./backend/contact.mjs";
+import {handleShipsiteAuth} from "./lib/shipsite-auth.mjs";
+import {handleShipsiteRelay} from "./lib/shipsite-relay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -202,6 +205,22 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const path = new URL(request.url).pathname;
+    if(path.startsWith("/api/")){
+      const handled = await handleShipsiteAuth(request,env) || await handleShipsiteRelay(request,env);
+      if(handled)return handled;
+      if(path==="/api/_site/contact")return contact(request,env);
+      // This release runs without an account provider or a merchant account.
+      const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
+      if(path==='/api/pay/status')return json({keysBound:false,mode:'setup',ready:false,project:env.SHIPSITE_PROJECT_ID,products:[]});
+      if(path==='/api/pay/plan')return json({plan:'free',tier:'free',active:false,ready:false});
+      if(path==='/api/auth/config')return json({enabled:false,ready:false});
+      if(path==='/api/auth/me')return json({user:null,signedIn:false});
+      if(path==='/api/auth/logout'&&request.method==='POST')return json({ok:true});
+      if(/^\/api\/(pay\/(checkout|portal|return)|auth\/google\/(start|callback))$/.test(path)&&request.method==='GET')return Response.redirect(new URL('/pricing/',request.url),303);
+      if(path.startsWith('/api/pro/'))return json({error:'sign_in_required'},401);
+      if(path==='/api/pay/webhook')return json({error:'payments_not_connected'},503);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

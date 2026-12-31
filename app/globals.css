@@ -43,3 +43,13 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+.paper,.ss-tool,.ss-footer {background:#fff;color:#142825}
+.lemon{background:#ffea55;color:#142825}
+.ss-tool .ss-drop {align-items:center;cursor:pointer;overflow-wrap:anywhere}
+.ss-drop:focus-within {outline:3px solid #103c36;outline-offset:3px}
+.ss-tool mark{background:#d2f6bc;color:#103c36}
+.ss-tool [role=alert]{color:#932108}
+.ss-tool .done {display:flex;overflow-wrap:anywhere}
+.ss-tool audio{max-width:100%}
+.ss-header [aria-current=page]{text-decoration:underline;text-underline-offset:.3em}
+.ss-scroll th,.ss-scroll td{border-bottom:1px solid #52645b;text-align:left}
