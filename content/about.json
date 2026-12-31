@@ -3,6 +3,7 @@
   "description": "See what the editor checks before a download and why you still need to review the artist and track details yourself.",
   "h1": "About MP3 Tag Editor",
   "heroText": "MP3 Tag Editor helps people organize local recordings when the names in their player don’t match their notes.",
+  "lastModified": "2026-12-31",
   "ctas": [],
   "sections": [
     {
@@ -13,7 +14,7 @@
     {
       "id": "limits",
       "title": "What you decide",
-      "body": "The check can confirm that the artist you entered was saved. It can’t tell you whether that person performed the recording or which genre fits it best."
+      "body": "The check can confirm that the artist you entered was saved. It can’t tell you whether that person performed the recording or which genre fits it best.\n\nSuppose the credit is Mira Vale, but you type Mira V ale in Artist. If the editor reads back Mira V ale, the save succeeded, but the credit is wrong. If it reads back a different value from the one you entered, that’s a mismatch.\n\nTo check the credit yourself, [open the MP3 tag editor](/) and drop in the downloaded copy, not the original. Compare the Artist field with the intended credit, Mira Vale."
     },
     {
       "id": "owner",

@@ -781,6 +781,7 @@
     }
   ],
   "footerNote": "MP3 Tag Editor is independently operated.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -789,7 +790,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-8C83FRE8V5"
   }
