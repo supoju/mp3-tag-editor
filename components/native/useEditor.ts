@@ -33,7 +33,7 @@ export function useEditor(t:UiStrings){
   if(busy||loadingArt)return
   if(!songs.length){setError(t.missing);return}
   setError('');const copies:Copy[]=[]
-  try{for(const {name,source} of songs){setBusy(`${t.checking} ${copies.length+1}/${songs.length}`);await new Promise(r=>setTimeout(r,20));const target={...source.tags,...edits};copies.push({...save(source,target,picture??source.cover),original:source.tags,target,name:name.replace(/\.mp3$/i,'-edited.mp3'),sample})}setResults(copies)}catch{setError(t.failed)}finally{setBusy('')}
+  try{for(const {name,source} of songs){if(songs.length>1){setBusy(`${t.checking} ${copies.length+1}/${songs.length}`);await new Promise(r=>setTimeout(r,0))}const target={...source.tags,...edits};copies.push({...save(source,target,picture??source.cover),original:source.tags,target,name:name.replace(/\.mp3$/i,'-edited.mp3'),sample})}setResults(copies)}catch{setError(t.failed)}finally{setBusy('')}
  }
  const mixed=(k:keyof Tags)=>songs.some(s=>s.source.tags[k]!==songs[0].source.tags[k])
  const values=Object.fromEntries(keys.map(k=>[k,edits[k]??(mixed(k)?'':songs[0]?.source.tags[k]??'')])) as Tags
