@@ -1,1 +1,8 @@
-{}
+{
+  "/brand/logo.svg": {
+    "src": "/images/derived/share/brand/logo.f0b930ab.1200x630.png",
+    "width": 1200,
+    "height": 630,
+    "sha": "f0b930ab228bed375c4b7898726c0ac5aeb304f5d58f10a90df258fb109f959b"
+  }
+}

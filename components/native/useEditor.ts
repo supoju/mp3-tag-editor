@@ -18,7 +18,7 @@ export function useEditor(t:UiStrings){
    let list=files
    if(!list){const r=await fetch('/northbound.mp3');if(!r.ok)throw Error();list=[new File([await r.blob()],'northbound.mp3')]}
    const next:Song[]=[]
-   for(const f of list){if(!/\.mp3$/i.test(f))throw Error();next.push({name:f.name,source:read(new Uint8Array(await f.arrayBuffer()))})}
+   for(const f of list){if(!/\.mp3$/i.test(f.name))throw Error();next.push({name:f.name,source:read(new Uint8Array(await f.arrayBuffer()))})}
    reset();setSongs(next);setResults([]);setSample(!files)
    if(!files)setEdits({title:'Northbound (Take 2)',artist:'Station Voice'})
   }catch{setError(files?t.badFile:t.sampleError)}finally{setBusy('')}

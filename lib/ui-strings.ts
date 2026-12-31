@@ -18,7 +18,7 @@
 /** Every string the site's code uses, in the primary language. */
 const primary = {
   month:"Monthly",yearly:"Yearly",
-  subject:"Subject",email:"Reply email",message:"Message",send:"Send message",sent:"Message sent.",sending:"Sending…",sendError:"Could not send. Check the fields and retry.",notSelling:"Checkout unavailable",
+  subject:"Subject",email:"Reply email",message:"Message",send:"Send message",sent:"Message sent.",sending:"Sending…",sendError:"Could not send. Check the fields and retry.",notSelling:"Coming soon",
   signIn:"Sign in",drop:"Drop MP3 files here",more:"More options",field:"Field",none:"Empty",example:"Northbound → Northbound (Take 2)",coverAlt:"Album cover",
   songs:'Choose MP3 files',artist:'Artist',title:'Title',album:'Album',year:'Year',genre:'Genre',track:'Track',comment:'Comment',cover:'Choose cover',removeCover:'Remove cover',replace:'Replace cover',reset:'Undo edits',sample:'Try the sample',sampleLabel:'Sample',download:'Download MP3',audioMatch:'Audio frames match',coverMatch:'Cover matches',original:'Original',target:'Requested',saved:'Saved',results:'Checked copies',missing:'Choose an MP3 first',run:'Save and check',reading:'Reading MP3 files…',checking:'Checking copy',badFile:'Could not read this MP3. Choose a complete MP3 recording.',badImage:'Could not read that cover. Choose a JPEG or PNG image.',failed:'Could not verify the copy. Check your edits and retry.',sampleError:'Could not load the sample. Check your connection and retry.',different:'Mixed — unchanged',skip:'Skip to content',menu:'Menu',close:'Close',
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
