@@ -1,0 +1,41 @@
+{
+  "title": "MP3 Tag Editor Terms – Use, Cancellation and Refunds",
+  "description": "Read the conditions for editing recordings, using artwork and managing a recurring Pro subscription.",
+  "h1": "MP3 Tag Editor Terms",
+  "heroText": "Use the [editor](/) only for recordings and artwork you have permission to edit. Adding a credit to a tag does not give you permission to distribute the recording.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "copies",
+      "title": "Before replacing a recording",
+      "body": "Keep a backup and test the downloaded copy in your player before deleting anything. Different players may display the same embedded information differently."
+    },
+    {
+      "id": "subscription",
+      "title": "Pro subscription terms",
+      "body": "By subscribing, you authorize recurring charges at the [rate and interval you choose](/pricing/). Cancel in your account before the trial ends or before your next renewal to prevent the next charge."
+    },
+    {
+      "id": "charges",
+      "title": "Past charges",
+      "body": "For a payment already made, follow the [refund policy](/refund/). These terms do not limit your statutory consumer rights."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "MP3 Tag Editor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms"
+      }
+    ]
+  }
+}

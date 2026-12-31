@@ -1,0 +1,16 @@
+{
+  "name": "MP3 Tag Editor",
+  "short_name": "MP3 Tag Editor",
+  "description": "Fix song titles, artists and album art locally for free. Compare the saved tags with your edits and check that audio frames match before downloading your MP3.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffea55",
+  "theme_color": "#ffea55",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

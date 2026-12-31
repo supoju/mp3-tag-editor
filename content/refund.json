@@ -1,0 +1,36 @@
+{
+  "title": "MP3 Tag Editor Refund Policy – Request a Payment Review",
+  "description": "Request a review of a duplicate charge or missing Pro access. Find the receipt details to include and how to stop renewal separately.",
+  "h1": "MP3 Tag Editor Refund Policy",
+  "heroText": "If we cannot deliver a paid feature you purchased, we’ll refund the purchase. Your statutory refund rights still apply.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Request a payment review",
+      "body": "Send [billing support](/contact/) the receipt reference, charge date and amount, without card details. For duplicate charges, list both transactions; for missing access, name the [Pro feature](/pricing/) you could not use and describe what happened."
+    },
+    {
+      "id": "renewal",
+      "title": "Stop future charges",
+      "body": "A refund request concerns a past payment. To stop future billing, cancel separately as described in the [subscription terms](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "MP3 Tag Editor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Refund policy"
+      }
+    ]
+  }
+}

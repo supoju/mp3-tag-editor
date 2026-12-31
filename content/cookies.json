@@ -1,0 +1,36 @@
+{
+  "title": "MP3 Tag Editor Cookies and Browser Storage",
+  "description": "Find site data in your browser and understand what clearing it changes for sign-in, downloads and subscriptions.",
+  "h1": "Cookies and Browser Storage",
+  "heroText": "Cookies are small records your browser keeps for a website. A session cookie can keep you signed in as you move between the [editor](/) and your account.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "settings",
+      "title": "Manage site data",
+      "body": "Open your browser’s privacy settings and look for this site under cookies or site data. Blocking essential cookies may interrupt sign-in or checkout."
+    },
+    {
+      "id": "clear",
+      "title": "After clearing cookies",
+      "body": "Clearing browser data does not erase downloaded MP3s or cancel a subscription. See [subscription terms](/terms/) to stop renewal or [privacy requests](/privacy/) to remove account information."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "MP3 Tag Editor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cookies"
+      }
+    ]
+  }
+}

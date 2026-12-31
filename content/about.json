@@ -1,0 +1,41 @@
+{
+  "title": "About MP3 Tag Editor – How We Check Saved Files",
+  "description": "See what the editor checks before a download and why you still need to review the artist and track details yourself.",
+  "h1": "About MP3 Tag Editor",
+  "heroText": "MP3 Tag Editor helps people organize local recordings when the names in their player don’t match their notes.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "checks",
+      "title": "Inside a checked copy",
+      "body": "The [ID3 editor](/) reads your selected MP3 in your browser, writes a copy, then reads its tags back and compares the audio frames byte for byte with the original. Your browser needs enough memory to hold both files during the check."
+    },
+    {
+      "id": "limits",
+      "title": "What you decide",
+      "body": "The check can confirm that the artist you entered was saved. It can’t tell you whether that person performed the recording or which genre fits it best."
+    },
+    {
+      "id": "owner",
+      "title": "Who runs the site",
+      "body": "MP3 Tag Editor is an independent site run by its owner. [Report a tag mismatch](/contact/) or read [how file privacy works](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "MP3 Tag Editor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About"
+      }
+    ]
+  }
+}
