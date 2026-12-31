@@ -1,4 +1,5 @@
 'use client'
+import {track} from '../../lib/shipsite-events'
 import {useState,useEffect,useRef} from 'react'
 import {read,save,keys,type Tags} from '../../lib/mp3'
 import type {UiStrings} from '../../lib/ui-strings'
@@ -20,6 +21,8 @@ export function useEditor(t:UiStrings){
  const reset=()=>{replaceArt();setEdits({})}
  async function open(files?:File[]){
   if(saving||files?.length===0||(!files&&songs.length&&!sample))return
+  const batch={sample:!files,count_band:(files?.length??1)===1?'single':'multiple'}
+  track('task_start',batch)
   const id=++selection.current
   setBusy(t.reading);setError('')
   try{
@@ -28,6 +31,7 @@ export function useEditor(t:UiStrings){
    const next:Song[]=[]
    for(const f of list){if(!/\.mp3$/i.test(f.name))throw Error();next.push({name:f.name,source:read(new Uint8Array(await f.arrayBuffer()))})}
    if(id!==selection.current)return
+   track('read_ready',batch)
    if(songs.length)reset()
    setSongs(next);setCurrent(false);setSample(!files)
    if(!files)setEdits(prev=>({title:'Northbound (Take 2)',artist:'Station Voice',...prev}))
@@ -42,8 +46,9 @@ export function useEditor(t:UiStrings){
  async function run(){
   if(busy||loadingArt)return
   if(!songs.length){setError(error||t.missing);return}
+  track('changes_confirmed',{sample})
   setError('');const copies:Copy[]=[]
-  try{for(const {name,source} of songs){setBusy(`${t.checking} ${copies.length+1}/${songs.length}`);await new Promise(r=>setTimeout(r,0));const target={...source.tags,...edits};copies.push({...await save(source,target,picture??source.cover),original:source.tags,target,name:name.replace(/\.mp3$/i,'-edited.mp3'),sample})}setResults(copies);setCurrent(true)}catch{setError(t.failed)}finally{setBusy('')}
+  try{for(const {name,source} of songs){setBusy(`${t.checking} ${copies.length+1}/${songs.length}`);await new Promise(r=>setTimeout(r,0));const target={...source.tags,...edits};copies.push({...await save(source,target,picture??source.cover),original:source.tags,target,name:name.replace(/\.mp3$/i,'-edited.mp3'),sample})}setResults(copies);setCurrent(true);track('task_complete',{sample})}catch{setError(t.failed)}finally{setBusy('')}
  }
  const state=error?'error':busy||loadingArt?'working':current?'success':songs.length?'ready':'idle'
  const mixed=(k:keyof Tags)=>songs.some(s=>s.source.tags[k]!==songs[0].source.tags[k])

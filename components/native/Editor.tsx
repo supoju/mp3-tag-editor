@@ -1,11 +1,14 @@
 'use client'
+import {track} from '../../lib/shipsite-events'
 import {useMemo,useState,useRef,useEffect} from 'react'
 import {keys,type Field} from '../../lib/mp3'
 import {useURL,useEditor,type Copy} from './useEditor'
 import type {UiStrings} from '../../lib/ui-strings'
 function Result({copy:c,t}:{copy:Copy,t:UiStrings}){
  const url=useURL(c.blob)
- return <article className="ss-stack done"><strong>{c.name}</strong><div className="ss-cluster"><mark>✓ {t.audioMatch}</mark><mark>✓ {t.coverMatch}</mark></div><div className="ss-cluster"><audio controls preload="metadata" src={url||undefined}/>{url&&<a className="ss-primary" href={url} download={c.name} data-tool-download="mp3">{t.download}</a>}</div><div className="ss-scroll"><table><thead><tr>{[t.field,t.original,t.target,t.saved].map(v=><th key={v}>{v}</th>)}</tr></thead><tbody>{keys.filter(k=>c.original[k]||c.tags[k]).map(k=><tr key={k}><th>{t[k]}</th><td>{c.original[k]||t.none}</td><td>{c.target[k]||t.none}</td><td>{c.tags[k]||t.none}</td></tr>)}</tbody></table></div></article>
+ const [download,setDownload]=useState<Blob>()
+ const [received,setReceived]=useState<Blob>()
+ return <article className="ss-stack done"><strong>{c.name}</strong><div className="ss-cluster"><mark>✓ {t.audioMatch}</mark><mark>✓ {t.coverMatch}</mark></div><div className="ss-cluster"><audio controls preload="metadata" src={url||undefined}/>{url&&<a className="ss-primary" href={url} download={c.name} onClick={()=>{setDownload(c.blob);track('export',{sample:c.sample,format:'mp3'})}} data-tool-download="mp3">{t.download}</a>}{download===c.blob&&(received===c.blob?<span role="status">Receipt confirmed</span>:<button className="ss-secondary" onClick={()=>{setReceived(c.blob);track('receipt_confirmed',{sample:c.sample})}}>I received the MP3</button>)}</div><div className="ss-scroll"><table><thead><tr>{[t.field,t.original,t.target,t.saved].map(v=><th key={v}>{v}</th>)}</tr></thead><tbody>{keys.filter(k=>c.original[k]||c.tags[k]).map(k=><tr key={k}><th>{t[k]}</th><td>{c.original[k]||t.none}</td><td>{c.target[k]||t.none}</td><td>{c.tags[k]||t.none}</td></tr>)}</tbody></table></div></article>
 }
 export default function Editor({t}:{t:UiStrings}){
  const e=useEditor(t),ready=e.songs.length>0,[drag,setDrag]=useState(false)

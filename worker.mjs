@@ -199,6 +199,44 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// Short-lived per-isolate throttle; visitor addresses never enter event storage.
+const buckets = new Map();
+async function eventRoute(request, env) {
+  const respond = status => new Response(null, {status, headers:{'Cache-Control':'no-store'}});
+  if(request.method !== 'POST') return respond(405);
+  const h=request.headers;
+  if(h.get('DNT')==='1'||h.get('Sec-GPC')==='1') return respond(204);
+  if(h.has('origin') && h.get('origin')!==new URL(request.url).origin) return respond(403);
+  if(Number(h.get('content-length'))>8192) return respond(413);
+  const now=Date.now(), key=h.get('x-shipsite-qa-visit')||h.get('cf-connecting-ip')||'local';
+  let bucket=buckets.get(key);
+  if(!bucket || bucket.until<=now){
+    if(buckets.size>=5000) buckets.delete(buckets.keys().next().value);
+    buckets.set(key,bucket={until:now+60000,count:0});
+  }
+  if(++bucket.count>180) return respond(429);
+  const raw=await request.text();
+  if(raw.length>8192) return respond(413);
+  let body;
+  try {body=JSON.parse(raw);} catch {return respond(400);}
+  const {name,path,sid,props:input={}}=body||{};
+  if(typeof name!=='string'||!/^[a-z][a-z0-9_]{1,39}$/.test(name)||
+    /^(checkout_started|checkout_completed|purchase|refund|payment_success|subscription_started)$/.test(name)||
+    typeof path!=='string'||!/^\/(?:[a-z0-9_-]+\/)*$/.test(path)||path.length>160||
+    typeof sid!=='string'||! /^(?:[a-f0-9]{16})$/.test(sid)||
+    !input||typeof input!=='object'||Array.isArray(input)) return respond(400);
+  const props={};
+  for(const [k,v] of Object.entries(input).slice(0,24)){
+    if(!/^(tool|tool_id|operation|capability|format|count|duration_ms|status|step|source|placement|plan|attempt|attempt_id|version_id|shipsite_version|utm_source|utm_medium|utm_campaign|utm_content|sample|example|result|reason|target|kind|action)$/.test(k)) continue;
+    if(typeof v==='boolean'||Number.isFinite(v)||(typeof v==='string'&&/^[a-zA-Z0-9_.:/ -]{1,80}$/.test(v))) props[k]=v;
+  }
+  if(input.probe||h.get('x-shipsite-probe')==='1'||h.has('x-shipsite-qa-visit'))props.probe=1;
+  const id='evt_'+crypto.randomUUID().replaceAll('-','').slice(-16);
+  await env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)')
+    .bind(id,name,path,JSON.stringify(props),new Date(now).toISOString(),sid).run();
+  return respond(204);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -206,9 +244,18 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const path = new URL(request.url).pathname;
+    if (path === '/api/privacy/withdraw' && request.method === 'POST' && request.headers.get('X-Withdraw') === 'analytics') {
+      const headers = new Headers({'Cache-Control':'no-store'});
+      for (const pair of (request.headers.get('Cookie') || '').split(';')) {
+        const key = pair.trim().split('=')[0];
+        if (/^mp3editor_+ga(?:_[A-Z0-9]+)?$/.test(key)) headers.append('Set-Cookie', `${key}=; Max-Age=0; Path=/; SameSite=Lax; Secure`);
+      }
+      return new Response(null,{status:204,headers});
+    }
     if(path.startsWith("/api/")){
       const handled = await handleShipsiteAuth(request,env) || await handleShipsiteRelay(request,env);
       if(handled)return handled;
+      if(path==="/api/_site/events")return eventRoute(request,env);
       if(path==="/api/_site/contact")return contact(request,env);
       // This release runs without an account provider or a merchant account.
       const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
