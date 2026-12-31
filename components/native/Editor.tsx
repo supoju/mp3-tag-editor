@@ -24,16 +24,17 @@ export default function Editor({t}:{t:UiStrings}){
   input.value=''
   void e.open(files)
  }
- function field(k:Field){return <label key={k} className="ss-field">{t[k]}<input data-tool-input={k} name={k} value={e.values[k]} placeholder={e.mixed(k)&&e.edits[k]===undefined?t.different:undefined} onChange={ev=>e.setEdits({...e.edits,[k]:ev.target.value})}/></label>}
- return <div className="ss-tool ss-stack" data-tool="tags" data-capability="tags" data-operation="tags" data-shipsite-sample={e.sample||undefined} data-state={e.error?'error':e.busy?'working':e.results.length?'success':ready?'ready':'idle'}>
+ function field(k:Field){return <label key={k} className="ss-field">{t[k]}<input disabled={e.saving||(ready&&!!e.busy)} data-tool-input={k} name={k} value={e.values[k]} placeholder={e.mixed(k)&&e.edits[k]===undefined?t.different:undefined} onChange={ev=>e.edit(k,ev.target.value)}/></label>}
+ return <div className="ss-tool ss-stack" data-tool="tags" data-capability="tags" data-operation="tags" data-shipsite-sample={e.sample||undefined} data-state={e.state}>
  <label data-primary-upload className={'ss-drop ss-stack'+(drag?' drag-over':'')} onDragOver={ev=>{ev.preventDefault();setDrag(true)}} onDragLeave={()=>setDrag(false)} onDrop={ev=>{ev.preventDefault();setDrag(false);void e.open(Array.from(ev.dataTransfer.files))}}>
- <input ref={songsInput} type="file" multiple accept="audio/mpeg,.mp3" name="songs" data-tool-input="songs" onInput={ev=>selectSongs(ev.currentTarget)} onChange={ev=>selectSongs(ev.currentTarget)}/>
+ <input disabled={e.saving} ref={songsInput} type="file" multiple accept="audio/mpeg,.mp3" name="songs" data-tool-input="songs" onInput={ev=>selectSongs(ev.currentTarget)} onChange={ev=>selectSongs(ev.currentTarget)}/>
  {!ready&&<svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M16 22V4m-8 8 8-8 8 8M4 20v7h24v-7"/></svg>}
  <strong>{ready?e.songs.map(s=>s.name).join(', '):t.drop}</strong><span className={ready?'ss-secondary':'ss-primary'}>{t.songs}</span></label>
- <div className="ss-fields">{keys.slice(0,3).map(field)}</div><div className="ss-cluster">{url&&<img alt={t.coverAlt} width="68" height="68" src={url}/>}<label className="ss-secondary artPick">{url?t.replace:t.cover}<input ref={coverInput} type="file" accept="image/jpeg,image/png" name="cover" data-tool-input="cover" onChange={ev=>{void e.image(ev.target.files?.[0]);ev.target.value=''}}/></label>{(url||e.songs.some(s=>s.source.cover.length))&&<button className="ss-secondary" onClick={()=>e.setPicture(new Uint8Array())}>{t.removeCover}</button>}<button className="ss-secondary" onClick={e.reset}>{t.reset}</button></div><details><summary>{t.more}</summary><div className="ss-fields">{keys.slice(3).map(field)}</div></details>
+ <div className="ss-fields">{keys.slice(0,3).map(field)}</div><div className="ss-cluster">{url&&<img alt={t.coverAlt} width="68" height="68" src={url}/>}<label className="ss-secondary artPick">{url?t.replace:t.cover}<input disabled={e.saving} ref={coverInput} type="file" accept="image/jpeg,image/png" name="cover" data-tool-input="cover" onChange={ev=>{void e.image(ev.target.files?.[0]);ev.target.value=''}}/></label>{(url||e.songs.some(s=>s.source.cover.length))&&<button disabled={!!e.busy} className="ss-secondary" onClick={()=>e.replaceArt(new Uint8Array())}>{t.removeCover}</button>}<button disabled={!!e.busy} className="ss-secondary" onClick={e.reset}>{t.reset}</button></div><details><summary>{t.more}</summary><div className="ss-fields">{keys.slice(3).map(field)}</div></details>
+ <div className="ss-cluster"><button className="ss-primary" data-jtbd-action="tags" data-tool-run="tags" disabled={!!e.busy} onClick={e.run}>{e.busy||t.run}</button></div>
+ <div data-tool-output="tags" data-state={e.state} className="ss-stack">
  {e.error&&<p role="alert">{e.error}</p>}
- <div className="ss-cluster"><button className="ss-primary" data-jtbd-action="tags" data-tool-run="tags" disabled={!!e.busy} onClick={()=>ready?void e.run():songsInput.current?.click()}>{e.busy||(ready?t.run:t.missing)}</button></div>
- {e.results.length>0&&<div data-tool-output="tags" data-state="success" className="ss-stack"><h2>{t.results}</h2>{e.results.map((c,i)=><Result key={i} copy={c} t={t}/>)}</div>}
- {(!ready||e.sample)&&<div className="ss-cluster" data-shipsite-sample><b>{t.sampleLabel}</b><span>{t.example}</span><button className="ss-secondary" onClick={()=>e.open()}>{t.sample}</button></div>}
+ {e.results.length>0&&<><h2>{!e.current&&t.previous}{t.results}</h2>{e.results.map((c,i)=><Result key={i} copy={c} t={t}/>)}</>}</div>
+ {(!ready||e.sample)&&<div className="ss-cluster" data-shipsite-sample><b>{t.sampleLabel}</b><span>{t.example}</span><button disabled={!!e.busy} className="ss-secondary" onClick={()=>e.open()}>{t.sample}</button></div>}
  </div>
 }
