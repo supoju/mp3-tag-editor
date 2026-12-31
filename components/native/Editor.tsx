@@ -19,7 +19,7 @@ export default function Editor({t}:{t:UiStrings}){
  <strong>{ready?e.songs.map(s=>s.name).join(', '):t.drop}</strong><span className={ready?'ss-secondary':'ss-primary'}>{t.songs}</span></label>
  <div className="ss-fields">{keys.slice(0,3).map(field)}</div><div className="ss-cluster">{url&&<img alt={t.coverAlt} width="68" height="68" src={url}/>}<label className="ss-secondary artPick">{url?t.replace:t.cover}<input type="file" accept="image/jpeg,image/png" name="cover" data-tool-input="cover" onChange={ev=>{void e.image(ev.target.files?.[0]);ev.target.value=''}}/></label>{(url||e.songs.some(s=>s.source.cover.length))&&<button className="ss-secondary" onClick={()=>e.setPicture(new Uint8Array())}>{t.removeCover}</button>}<button className="ss-secondary" onClick={e.reset}>{t.reset}</button></div><details><summary>{t.more}</summary><div className="ss-fields">{keys.slice(3).map(field)}</div></details>
  {e.error&&<p role="alert">{e.error}</p>}
- <button className="ss-primary" data-tool-run="tags" aria-disabled={!ready||!!e.busy} onClick={e.run}>{e.busy||(ready?t.run:t.missing)}</button>
+ <button className="ss-primary" data-jtbd-action="tags" data-tool-run="tags" aria-disabled={!ready||!!e.busy} onClick={e.run}>{e.busy||(ready?t.run:t.missing)}</button>
  {e.results.length>0&&<div data-tool-output="tags" data-state="ready" className="ss-stack"><h2>{t.results}</h2>{e.results.map((c,i)=><Result key={i} copy={c} t={t}/>)}</div>}
  {(!ready||e.sample)&&<div className="ss-cluster" data-shipsite-sample><b>{t.sampleLabel}</b><span>{t.example}</span><button className="ss-secondary" onClick={()=>e.open()}>{t.sample}</button></div>}
  </div>
