@@ -1,5 +1,5 @@
 'use client'
-import {useMemo,useState} from 'react'
+import {useMemo,useState,useRef,useEffect} from 'react'
 import {keys,type Field} from '../../lib/mp3'
 import {useURL,useEditor,type Copy} from './useEditor'
 import type {UiStrings} from '../../lib/ui-strings'
@@ -9,18 +9,25 @@ function Result({copy:c,t}:{copy:Copy,t:UiStrings}){
 }
 export default function Editor({t}:{t:UiStrings}){
  const e=useEditor(t),ready=e.songs.length>0,[drag,setDrag]=useState(false)
+ const songsInput=useRef<HTMLInputElement>(null),coverInput=useRef<HTMLInputElement>(null)
+ // Native file pickers can complete before React attaches change handlers.
+ useEffect(()=>{
+  for(const input of [songsInput.current,coverInput.current]){
+   if(input?.files?.length)input.dispatchEvent(new Event('change',{bubbles:true}))
+  }
+ },[])
  const art=e.picture??e.songs[0]?.source.cover
  const url=useURL(useMemo(()=>art?.length?new Blob([new Uint8Array(art)]):undefined,[art]))
  function field(k:Field){return <label key={k} className="ss-field">{t[k]}<input data-tool-input={k} name={k} value={e.values[k]} placeholder={e.mixed(k)&&e.edits[k]===undefined?t.different:undefined} onChange={ev=>e.setEdits({...e.edits,[k]:ev.target.value})}/></label>}
  return <div className="ss-tool ss-stack" data-tool="tags" data-capability="tags" data-operation="tags" data-shipsite-sample={e.sample||undefined} data-state={e.error?'error':e.busy?'working':e.results.length?'success':ready?'ready':'idle'}>
  <label data-primary-upload className={'ss-drop ss-stack'+(drag?' drag-over':'')} onDragOver={ev=>{ev.preventDefault();setDrag(true)}} onDragLeave={()=>setDrag(false)} onDrop={ev=>{ev.preventDefault();setDrag(false);void e.open(Array.from(ev.dataTransfer.files))}}>
- <input type="file" multiple accept="audio/mpeg,.mp3" name="songs" data-tool-input="songs" onChange={ev=>{void e.open(Array.from(ev.target.files||[]));ev.target.value=''}}/>
+ <input ref={songsInput} type="file" multiple accept="audio/mpeg,.mp3" name="songs" data-tool-input="songs" onChange={ev=>{void e.open(Array.from(ev.target.files||[]));ev.target.value=''}}/>
  {!ready&&<svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M16 22V4m-8 8 8-8 8 8M4 20v7h24v-7"/></svg>}
  <strong>{ready?e.songs.map(s=>s.name).join(', '):t.drop}</strong><span className={ready?'ss-secondary':'ss-primary'}>{t.songs}</span></label>
- <div className="ss-fields">{keys.slice(0,3).map(field)}</div><div className="ss-cluster">{url&&<img alt={t.coverAlt} width="68" height="68" src={url}/>}<label className="ss-secondary artPick">{url?t.replace:t.cover}<input type="file" accept="image/jpeg,image/png" name="cover" data-tool-input="cover" onChange={ev=>{void e.image(ev.target.files?.[0]);ev.target.value=''}}/></label>{(url||e.songs.some(s=>s.source.cover.length))&&<button className="ss-secondary" onClick={()=>e.setPicture(new Uint8Array())}>{t.removeCover}</button>}<button className="ss-secondary" onClick={e.reset}>{t.reset}</button></div><details><summary>{t.more}</summary><div className="ss-fields">{keys.slice(3).map(field)}</div></details>
+ <div className="ss-fields">{keys.slice(0,3).map(field)}</div><div className="ss-cluster">{url&&<img alt={t.coverAlt} width="68" height="68" src={url}/>}<label className="ss-secondary artPick">{url?t.replace:t.cover}<input ref={coverInput} type="file" accept="image/jpeg,image/png" name="cover" data-tool-input="cover" onChange={ev=>{void e.image(ev.target.files?.[0]);ev.target.value=''}}/></label>{(url||e.songs.some(s=>s.source.cover.length))&&<button className="ss-secondary" onClick={()=>e.setPicture(new Uint8Array())}>{t.removeCover}</button>}<button className="ss-secondary" onClick={e.reset}>{t.reset}</button></div><details><summary>{t.more}</summary><div className="ss-fields">{keys.slice(3).map(field)}</div></details>
  {e.error&&<p role="alert">{e.error}</p>}
- <button className="ss-primary" data-jtbd-action="tags" data-tool-run="tags" aria-disabled={!ready||!!e.busy} onClick={e.run}>{e.busy||(ready?t.run:t.missing)}</button>
- {e.results.length>0&&<div data-tool-output="tags" data-state="ready" className="ss-stack"><h2>{t.results}</h2>{e.results.map((c,i)=><Result key={i} copy={c} t={t}/>)}</div>}
+ <div className="ss-cluster"><button className="ss-primary" data-jtbd-action="tags" data-tool-run="tags" aria-disabled={!ready||!!e.busy} onClick={e.run}>{e.busy||(ready?t.run:t.missing)}</button></div>
+ {e.results.length>0&&<div data-tool-output="tags" data-state="success" className="ss-stack"><h2>{t.results}</h2>{e.results.map((c,i)=><Result key={i} copy={c} t={t}/>)}</div>}
  {(!ready||e.sample)&&<div className="ss-cluster" data-shipsite-sample><b>{t.sampleLabel}</b><span>{t.example}</span><button className="ss-secondary" onClick={()=>e.open()}>{t.sample}</button></div>}
  </div>
 }
