@@ -793,6 +793,8 @@
   },
   "analyticsTags": {
     "ga4": "G-8C83FRE8V5",
+    "clarity": "1020zyhdipo",
+    "gtm": "GTM-TB39DZLN",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "mp3tageditor.app"
