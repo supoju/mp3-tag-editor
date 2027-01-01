@@ -792,7 +792,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-8C83FRE8V5"
+    "ga4": "G-8C83FRE8V5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "mp3tageditor.app"
+    }
   },
   "googleSiteVerification": "QXPf02YoaK-obM2kirwRfcmn0LIg1QljThLdiykO1OA"
 }
