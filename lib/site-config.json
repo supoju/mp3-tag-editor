@@ -782,6 +782,7 @@
   ],
   "footerNote": "MP3 Tag Editor is independently operated.",
   "attribution": false,
+  "contactEmail": "hello@mp3tageditor.app",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -792,5 +793,6 @@
   },
   "analyticsTags": {
     "ga4": "G-8C83FRE8V5"
-  }
+  },
+  "googleSiteVerification": "QXPf02YoaK-obM2kirwRfcmn0LIg1QljThLdiykO1OA"
 }
