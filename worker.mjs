@@ -248,7 +248,11 @@ export default {
       const headers = new Headers({'Cache-Control':'no-store'});
       for (const pair of (request.headers.get('Cookie') || '').split(';')) {
         const key = pair.trim().split('=')[0];
-        if (/^mp3editor_+ga(?:_[A-Z0-9]+)?$/.test(key)) headers.append('Set-Cookie', `${key}=; Max-Age=0; Path=/; SameSite=Lax; Secure`);
+        if (!/^(?:mp3editor_+ga|_ga|_gid|_gat|_gcl|_clck|_clsk|_cltk|CLID)(?:_[a-z0-9_-]+)?$/i.test(key)) continue;
+        const expire = `${key}=; Max-Age=0; Path=/; SameSite=Lax; Secure`;
+        headers.append('Set-Cookie', expire);
+        const host = new URL(request.url).hostname;
+        if (host.endsWith('.mp3tageditor.app')) headers.append('Set-Cookie', `${expire}; Domain=mp3tageditor.app`);
       }
       return new Response(null,{status:204,headers});
     }

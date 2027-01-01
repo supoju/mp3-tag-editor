@@ -24,17 +24,6 @@ function stop(id?:string){
   for(const store of [localStorage,sessionStorage]){
    for(const key of Object.keys(store))if(measured.test(key))store.removeItem(key)
   }
-  for(const pair of document.cookie.split(';')){
-   const key=pair.trim().split('=')[0]
-   if(!measured.test(key))continue
-   const expire=key+'=; Max-Age=0; Path=/'
-   document.cookie=expire
-   const parts=location.hostname.split('.')
-   while(parts.length>1){
-    document.cookie=expire+'; Domain='+parts.join('.')
-    parts.shift()
-   }
-  }
  }catch{/* Storage may be disabled. */}
  if(active.length){
   void fetch('/api/privacy/withdraw',{method:'POST',headers:{'X-Withdraw':'analytics'},keepalive:true}).catch(()=>{})
